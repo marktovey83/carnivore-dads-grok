@@ -1269,18 +1269,17 @@ function parseMmol(raw) {
 const PHASE2_INTRO_VIDEO = null; // "phase2-intro.mp4" once it is filmed
 
 function phase2Body() {
-  const vis = state.scan.visceral;
   const done = PHASE2_LESSONS.filter((l) => (state.done2 || {})[l.slug]).length;
   return `
     <div class="card intro-card">
       <p class="field" style="margin-top:0">Start here</p>
       <h3 class="intro-title">CHANGE THE FUEL.</h3>
       ${PHASE2_INTRO_VIDEO
-        ? `<video class="lesson-video" controls preload="metadata" playsinline src="./assets/${PHASE2_INTRO_VIDEO}"></video>`
-        : `<div class="lesson-pending"><p class="etk">FILM BEING MADE</p><p>The intro film for The Switch is still being made.</p></div>`}
-      <p class="lede" style="margin:10px 0 0">Phase 1 was the before-photo. Phase 2 is where the factory changes fuel. The loading dock stops taking sugar, and the cells learn to run on what is already stocked in the warehouse. Four lessons below. Tick them all off and Phase 3 opens.</p>
+        ? `<video class="lesson-video" controls preload="metadata" playsinline src="./assets/${PHASE2_INTRO_VIDEO}"></video><p class="fine">Intro</p>`
+        : `<div class="lesson-pending"><p class="etk">INTRO FILM COMING</p><p>The Phase 2 intro video will sit here. Tick the boxes below as you go.</p></div>`}
+      <p class="lede" style="margin:10px 0 0">Phase 2 is where the factory changes fuel. The loading dock stops taking sugar, and the cells learn to run on what is already stocked in the warehouse. Tick off each lesson below when you have worked through it.</p>
     </div>
-    <div class="split"><span class="field" style="margin:0">Your lessons</span><span class="badge">${done} / ${PHASE2_LESSONS.length}</span></div>
+    <div class="split"><span class="field" style="margin:0">What you need</span><span class="badge">${done} / ${PHASE2_LESSONS.length}</span></div>
     ${lessonRows()}
     <div class="card warn-card" style="margin-top:22px">
       <p class="field" style="margin-top:0">Before you switch</p>
@@ -1313,12 +1312,10 @@ function phase2Body() {
 function lessonRows() {
   return PHASE2_LESSONS.map((l) => {
     const done = !!(state.done2 || {})[l.slug];
-    const mark = l.video ? "WATCH" : "READ";
     return `
       <div class="kit-row">
-        <span class="check ${done ? "on" : ""}" aria-label="${done ? "Done" : "Not done"}">${done ? "✓" : ""}</span>
-        <div>${l.title}<div class="fine">${done ? "Done. Open it again any time." : l.sub}</div></div>
-        <a href="#/app/lesson/2/${l.slug}" class="kit-plate-link" aria-label="${mark === "WATCH" ? "Watch" : "Read"} ${l.title}"><span class="kit-plate"><span class="cd-plate"><span>CD</span></span><small>${mark}</small></span></a>
+        <button class="check ${done ? "on" : ""}" data-done2-toggle="${l.slug}">${done ? "\u2713" : ""}</button>
+        <div>${l.title}<div class="fine">${done ? "Done." : l.sub}</div></div>
       </div>`;
   }).join("");
 }
@@ -1629,6 +1626,14 @@ function bind() {
       const next = btn.getAttribute("data-next");
       save({ done2: { ...(state.done2 || {}), [btn.getAttribute("data-done2")]: true } });
       location.hash = next ? "#/app/lesson/2/" + next : "#/app/my-body/2";
+    };
+  });
+  document.querySelectorAll("[data-done2-toggle]").forEach((btn) => {
+    btn.onclick = () => {
+      const slug = btn.getAttribute("data-done2-toggle");
+      const cur = { ...(state.done2 || {}) };
+      cur[slug] = !cur[slug];
+      save({ done2: cur });
     };
   });
   document.querySelectorAll("[data-own]").forEach((btn) => {
