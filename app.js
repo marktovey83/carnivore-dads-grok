@@ -216,18 +216,18 @@ function phaseShell(title, tab, phase, body) {
   if (phase === null) {
     const rows = PHASE_NAMES.map((name, i) => {
       const n = i + 1;
-      const locked = n > current;
-      const mark = locked ? "LOCKED" : n === current ? "YOU&rsquo;RE HERE" : "DONE";
+      const locked = false; // all phases unlocked
+      const mark = n === current ? "YOU&rsquo;RE HERE" : "OPEN";
       const note = noteFor(title, n, locked);
       return `
-        <button class="phase-row ${n === current ? "is-current" : ""}" ${locked ? 'aria-disabled="true" data-locked="' + n + '"' : 'data-phase="' + n + '"'}>
+        <button class="phase-row ${n === current ? "is-current" : ""}" data-phase="${n}">
           <span>
             <small>${mark}</small>
             <b>${n === 5 ? "Graduate" : "Phase " + n}</b>
             ${n === 5 ? "" : `<em>${name}</em>`}
             ${note ? `<em class="phase-note">${note}</em>` : ""}
           </span>
-          <span aria-hidden="true">${locked ? '<svg width="18" height="20" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="9" width="12" height="10" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg>' : "&rsaquo;"}</span>
+          <span aria-hidden="true">&rsaquo;</span>
         </button>`;
     }).join("");
     return phone(`
