@@ -303,8 +303,7 @@ function myBody(phase) {
       <p class="field" style="margin-top:0">Your ketone readings</p>
       <p class="lede" style="margin:0">Test whenever you like, as often as you like. After a big feed, after something sweet, first thing, last thing. Every reading goes on your record.</p>
       <a class="btn ghost" href="#/app/ketones/1" style="margin-top:12px;display:block">OPEN YOUR READINGS</a>
-    </div>
-    ${gate2Card()}`;
+    </div>`;
   const later = `
     <p class="lede">The work for this phase. Your scan and your lessons sit together here.</p>`;
   return phaseShell("My body", "home", phase, `
